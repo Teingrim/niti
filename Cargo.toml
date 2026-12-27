@@ -1,0 +1,23 @@
+[package]
+name = "niti"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+eframe = "=0.31.1"
+image = { version = "0.25", default-features = false, features = ["png"] }
+rustfft = "6.4"
+fontdue = "0.9"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+wasapi = "=0.24.0"
+windows = { version = "0.62", features = ["Foundation", "Media_Control"] }
+pollster = "0.4"
+
+[profile.dev]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
